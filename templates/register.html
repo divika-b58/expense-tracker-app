@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Register — Expense Tracker{% endblock %}
+{% block extra_style %}
+.auth-wrap{max-width:420px;margin:60px auto}
+.auth-wrap h1{color:#1B5E20;font-size:1.6rem;margin-bottom:6px}
+.auth-wrap p{color:#777;font-size:.9rem;margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.82rem;font-weight:600;color:#555;margin-bottom:5px}
+.btn-full{width:100%;padding:12px;font-size:1rem}
+.auth-link{text-align:center;margin-top:14px;font-size:.88rem;color:#666}
+.auth-link a{color:#2e7d32;font-weight:600;text-decoration:none}
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card">
+    <h1>Create Account 🚀</h1>
+    <p>Start tracking your expenses today</p>
+    <form method="POST">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose a username" required autofocus/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Choose a password" required/>
+      </div>
+      <button type="submit" class="btn btn-green btn-full">Create Account</button>
+    </form>
+    <p class="auth-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+  </div>
+</div>
+{% endblock %}
